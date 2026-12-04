@@ -12,6 +12,3 @@ imagealt: Illustration of a boxy, faceted spacecraft with glowing blue thrusters
 
 <!-- > 📄 **Example page.** Replace all of it with your own project. The Latin text below is -->
 <!-- > filler, here to show what a finished page looks like. -->
-
-
-
