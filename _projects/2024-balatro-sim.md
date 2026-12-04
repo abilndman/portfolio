@@ -1,7 +1,7 @@
 ---
 layout: project
-title: Poker Hand Draw Probablility Analysis
-description: Monte Carlo simulation of Video Game "Balatro"
+title: Monte Carlo simulation of Video Game "Balatro"
+description: Poker Hand Probablility Analysis of Discard-Draw System
 technologies:
   - Python
   - Excel
