@@ -24,36 +24,29 @@ Next, I solved for $$h_{2s}$$. $$s_{2s} = s_1 = 1.5987\frac{\text{kJ}}{\text{kg}
 
 Rearranging $${\eta}_c = \frac{h_{2s}-h_1}{h_2-h_1}$$ into $$h_2 = \frac{h_{2s}-h_1}{ {\eta}_c} + h_1$$ lets me solve for $$h_2$$. Plugging in the enthalpy values already calculated and a given value $${\eta}_c = 0.75$$ results in $$h_{2s} = \frac{388.59-366.52}{0.75} + 366.52 = 395.94\frac{\text{kJ}}{\text{kg}}$$. 
 
-$$h_g(13\text{ bar}) \approx h_g(13.023 \text{ bar}) < h_{2s}$$, so state 2 is a superheated vapor. Using the 13 bar superheated vapor table, I interpolated between the enthalpy values at 50 and 55 degrees to estimate $$T_2$$. I didn't interpolate the enthalpy values between 12 bar and 13 bar to estimate the enthalpies at 13.023 bar, as the ~0.17% error this introduces is negligible. 
+$$h_g(13\text{ bar}) \approx h_g(13.023 \text{ bar}) < h_{2s}$$, so state 2 is a superheated vapor. Using the 13 bar superheated vapor table, I interpolated between the enthalpy values at 50 and 55 degrees to estimate $$T_2$$. I didn't interpolate the enthalpy values between 12 bar and 13 bar to estimate the enthalpies at 13.023 bar as not doing so only introduces a ~0.17% error, which is negligible. $$T_2 =  50 + t \cdot (\Delta T)$$ where $$t = \frac{h_2 - h(50^{\circ}C)}{h(55^{\circ}C)-h(50^{\circ}C)} = \frac{395.94-392.0}{398.3-392.0} = 0.625$$. Therefore, $$T_2 = 50 + 0.625 \cdot 5 = 53.13^{\circ}C$$
 
+Using these values, I assembled a full state table for the new process (empty values are those unneccessary for both past and future calculations) :
 
-
-
-
-$$\begin{array}{cccc}
+$$\begin{array}{llrrrr}
   \hline
-   \text{State}  & \text{State Description} & \text{P(bar)} & \text{T}(^{\circ}C) & \text{h (kJ/kg)} \\
+   \text{State}  & \text{Phase Desc.} & \text{P(bar abs)} & \text{T}(^{\circ}C) & \text{h } (\frac{\text{kJ}}{\text{kg}}) & \text{s } (\frac{\text{kJ}}{\text{kg} \cdot \text{K}}) & \text{v }(\frac{\text{m}^3}{kg}) \\
 
 
   \hline
-  \text{State 1} & \text{Saturated vapor} & 3.731 & 5 & 366.52 \\
+  \text{1} & \text{Sat. vapor} & 3.731 & 5 & 366.52 & 1.5987 & 0.048235 \\
 
 
-  \hline
-  \text{State 2s} & \text{Liquid-vapor mix} & 13.023 & 50 & - \\
+  \text{2s} & \text{liquid-vapor mix} & 13.023 & 50 & 388.59 & 1.5987 & - \\
 
 
-  \hline
-  \text{State 2} & \text{Superheated vapor} & 13.023 & - & - \\
+  \text{2} & \text{Superheated vapor} & 13.023 & 53.13 & 395.94&  & - \\
 
 
-  \hline
-  \text{State 3} & \text{Saturated liquid} & 13.023 & 50 & - \\
+  \text{3} & \text{Sat. liquid} & 13.023 & 50 & 269.85 & - & - \\
 
 
-  \hline
-  \text{State 4} & \text{Liquid-vapor mix} & 3.731 & 5 & - \\
-
-
+  \text{4} & \text{liquid-vapor mix} & 3.731 & 5 & 269.85 & - & - \\
   \hline
 \end{array}$$
+
